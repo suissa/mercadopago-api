@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório - Captura de Valores dos Campos Seguros do MercadoPago</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .header {
+            background: #009ee3;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+            padding: 24px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .section h2 {
+            color: #1e40af;
+            margin-bottom: 16px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .section h3 {
+            color: #374151;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .section p {
+            margin-bottom: 16px;
+            color: #4b5563;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 16px 0;
+            border: 1px solid #374151;
+        }
+
+        .code-block .comment {
+            color: #6b7280;
+        }
+
+        .code-block .keyword {
+            color: #f59e0b;
+        }
+
+        .code-block .string {
+            color: #10b981;
+        }
+
+        .code-block .function {
+            color: #3b82f6;
+        }
+
+        .warning {
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+
+        .info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+
+        .success {
+            background: #d1fae5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .table th,
+        .table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .table tr:hover {
+            background: #f9fafb;
+        }
+
+        .step {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .step-number {
+            background: #009ee3;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 12px;
+        }
+
+        .links {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+
+        .links h4 {
+            color: #0369a1;
+            margin-bottom: 8px;
+        }
+
+        .links a {
+            color: #0284c7;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 6px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 16px;
+            }
+
+            .code-block {
+                font-size: 12px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 Relatório Técnico</h1>
+            <p>Captura de Valores dos Campos Seguros do MercadoPago</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>📋 Resumo Executivo</h2>
+                <p>Este relatório explica como capturar os valores de expiração e código de segurança dos campos gerados dinamicamente pelo MercadoPago SDK JavaScript. Devido às medidas de segurança PCI, esses campos são implementados como iframes seguros, o que limita o acesso direto aos valores inseridos.</p>
+                
+                <div class="warning">
+                    <strong>⚠️ Importante:</strong> Por questões de segurança PCI, não é possível acessar diretamente os valores dos campos de cartão. O MercadoPago fornece uma solução segura através da criação de tokens.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔍 Análise da Implementação Atual</h2>
+                <p>Analisando o arquivo <code>public/creditcard-form.html</code>, identifiquei a implementação atual dos campos seguros:</p>
+
+                <div class="code-block">
+<span class="comment">// Campos seguros implementados no projeto</span>
+<span class="keyword">const</span> cardNumberElement = mp.fields.create(<span class="string">'cardNumber'</span>, {
+  placeholder: <span class="string">"Número do cartão"</span>
+}).mount(<span class="string">'form-checkout__cardNumber'</span>);
+
+<span class="keyword">const</span> expirationDateElement = mp.fields.create(<span class="string">'expirationDate'</span>, {
+  placeholder: <span class="string">"MM/AA"</span>
+}).mount(<span class="string">'form-checkout__expirationDate'</span>);
+
+<span class="keyword">const</span> securityCodeElement = mp.fields.create(<span class="string">'securityCode'</span>, {
+  placeholder: <span class="string">"CVV"</span>
+}).mount(<span class="string">'form-checkout__securityCode'</span>);
+                </div>
+
+                <h3>🎯 Limitações Identificadas</h3>
+                <ul>
+                    <li><strong>Segurança PCI:</strong> Os campos são iframes que não permitem acesso direto aos valores</li>
+                    <li><strong>Eventos Limitados:</strong> Apenas eventos específicos são disponibilizados pelo SDK</li>
+                    <li><strong>Tokenização:</strong> Única forma segura de obter os dados é através da criação de tokens</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>🛠️ Soluções Disponíveis</h2>
+
+                <div class="step">
+                    <h3><span class="step-number">1</span>Captura via Eventos do SDK</h3>
+                    <p>O MercadoPago SDK fornece eventos específicos para monitorar mudanças nos campos:</p>
+
+                    <div class="code-block">
+<span class="comment">// Evento para capturar mudanças na data de expiração</span>
+expirationDateElement.on(<span class="string">"input"</span>, <span class="keyword">function</span>(event) {
+  <span class="keyword">const</span> value = event.value || <span class="string">""</span>;
+  console.log(<span class="string">"Data de expiração digitada:"</span>, value);
+  
+  <span class="comment">// Extrair mês e ano</span>
+  <span class="keyword">const</span> [mm, yy] = value.split(<span class="string">"/"</span>);
+  
+  <span class="comment">// Atualizar exibição no cartão visual</span>
+  document.querySelector(<span class="string">".card__dates--first"</span>).textContent = mm || <span class="string">"MM"</span>;
+  document.querySelector(<span class="string">".card__dates--second"</span>).textContent = yy || <span class="string">"AA"</span>;
+});
+
+<span class="comment">// Evento para capturar mudanças no código de segurança</span>
+securityCodeElement.on(<span class="string">"input"</span>, <span class="keyword">function</span>(event) {
+  <span class="keyword">const</span> value = event.value || <span class="string">""</span>;
+  console.log(<span class="string">"CVV digitado:"</span>, value);
+  
+  <span class="comment">// Atualizar exibição no cartão visual</span>
+  document.querySelector(<span class="string">".card__dates--second"</span>).textContent = value || <span class="string">"•••"</span>;
+});
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3><span class="step-number">2</span>Captura via Tokenização</h3>
+                    <p>A forma mais segura e recomendada de obter os dados é através da criação de um token:</p>
+
+                    <div class="code-block">
+<span class="comment">// Criar token do cartão (inclui todos os dados dos campos seguros)</span>
+<span class="keyword">const</span> token = <span class="keyword">await</span> mp.fields.createCardToken({
+  cardholderName: document.getElementById(<span class="string">"form-checkout__cardholderName"</span>).value,
+  identificationType: document.getElementById(<span class="string">"form-checkout__identificationType"</span>).value,
+  identificationNumber: document.getElementById(<span class="string">"form-checkout__identificationNumber"</span>).value.replace(<span class="string">/\D/g</span>, <span class="string">''</span>),
+});
+
+<span class="comment">// O token contém todos os dados dos campos seguros de forma criptografada</span>
+console.log(<span class="string">"Token criado:"</span>, token.id);
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3><span class="step-number">3</span>Implementação Completa</h3>
+                    <p>Exemplo de implementação completa para capturar e processar os valores:</p>
+
+                    <div class="code-block">
+<span class="comment">// Função para configurar captura de eventos</span>
+<span class="keyword">function</span> <span class="function">setupFieldListeners</span>() {
+  <span class="comment">// Listener para data de expiração</span>
+  expirationDateElement.on(<span class="string">"input"</span>, <span class="keyword">function</span>(event) {
+    <span class="keyword">const</span> expirationValue = event.value || <span class="string">""</span>;
+    
+    <span class="comment">// Armazenar valor para uso posterior</span>
+    window.currentExpirationDate = expirationValue;
+    
+    <span class="comment">// Atualizar interface visual</span>
+    updateCardDisplay(<span class="string">"expiration"</span>, expirationValue);
+    
+    <span class="comment">// Validar formato</span>
+    <span class="keyword">if</span> (expirationValue.length === 5) {
+      validateExpirationDate(expirationValue);
+    }
+  });
+
+  <span class="comment">// Listener para código de segurança</span>
+  securityCodeElement.on(<span class="string">"input"</span>, <span class="keyword">function</span>(event) {
+    <span class="keyword">const</span> securityCodeValue = event.value || <span class="string">""</span>;
+    
+    <span class="comment">// Armazenar valor para uso posterior</span>
+    window.currentSecurityCode = securityCodeValue;
+    
+    <span class="comment">// Atualizar interface visual</span>
+    updateCardDisplay(<span class="string">"security"</span>, securityCodeValue);
+    
+    <span class="comment">// Validar comprimento</span>
+    <span class="keyword">if</span> (securityCodeValue.length >= 3) {
+      validateSecurityCode(securityCodeValue);
+    }
+  });
+}
+
+<span class="comment">// Função para atualizar exibição do cartão</span>
+<span class="keyword">function</span> <span class="function">updateCardDisplay</span>(type, value) {
+  <span class="keyword">switch</span>(type) {
+    <span class="keyword">case</span> <span class="string">"expiration"</span>:
+      <span class="keyword">const</span> [mm, yy] = value.split(<span class="string">"/"</span>);
+      document.querySelector(<span class="string">".card__dates--first"</span>).textContent = mm || <span class="string">"MM"</span>;
+      document.querySelector(<span class="string">".card__dates--second"</span>).textContent = yy || <span class="string">"AA"</span>;
+      <span class="keyword">break</span>;
+      
+    <span class="keyword">case</span> <span class="string">"security"</span>:
+      <span class="comment">// Mostrar apenas os últimos 3 caracteres ou asteriscos</span>
+      <span class="keyword">const</span> maskedValue = <span class="string">"•"</span>.repeat(Math.min(value.length, 3));
+      document.querySelector(<span class="string">".card__dates--second"</span>).textContent = maskedValue || <span class="string">"•••"</span>;
+      <span class="keyword">break</span>;
+  }
+}
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 Comparação de Métodos</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Método</th>
+                            <th>Segurança</th>
+                            <th>Facilidade</th>
+                            <th>Limitações</th>
+                            <th>Recomendação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Eventos do SDK</td>
+                            <td>✅ Alta</td>
+                            <td>✅ Fácil</td>
+                            <td>Valores não persistidos</td>
+                            <td>Para validação em tempo real</td>
+                        </tr>
+                        <tr>
+                            <td>Tokenização</td>
+                            <td>✅ Máxima</td>
+                            <td>✅ Fácil</td>
+                            <td>Dados criptografados</td>
+                            <td>Para processamento de pagamento</td>
+                        </tr>
+                        <tr>
+                            <td>Acesso Direto</td>
+                            <td>❌ Baixa</td>
+                            <td>❌ Impossível</td>
+                            <td>Bloqueado por PCI</td>
+                            <td>Não recomendado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>🔧 Implementação Recomendada</h2>
+                <p>Baseado na análise do código atual, aqui está a implementação recomendada para o projeto:</p>
+
+                <div class="code-block">
+<span class="comment">// Adicionar ao arquivo creditcard-form.html após a linha 724</span>
+<span class="keyword">function</span> <span class="function">setupCardHandlers</span>() {
+  <span class="comment">// ... código existente ...</span>
+  
+  <span class="comment">// NOVO: Configurar listeners para captura de valores</span>
+  setupFieldValueCapture();
+}
+
+<span class="comment">// NOVA FUNÇÃO: Captura de valores dos campos seguros</span>
+<span class="keyword">function</span> <span class="function">setupFieldValueCapture</span>() {
+  <span class="comment">// Listener para data de expiração</span>
+  expirationDateElement.on(<span class="string">"input"</span>, <span class="keyword">function</span>(event) {
+    <span class="keyword">const</span> expirationValue = event.value || <span class="string">""</span>;
+    
+    <span class="comment">// Armazenar para uso posterior</span>
+    window.currentExpirationDate = expirationValue;
+    
+    <span class="comment">// Atualizar cartão visual</span>
+    <span class="keyword">const</span> [mm, yy] = expirationValue.split(<span class="string">"/"</span>);
+    document.querySelector(<span class="string">".card__dates--first"</span>).textContent = mm || <span class="string">"MM"</span>;
+    document.querySelector(<span class="string">".card__dates--second"</span>).textContent = yy || <span class="string">"AA"</span>;
+    
+    console.log(<span class="string">"📅 Data de expiração capturada:"</span>, expirationValue);
+  });
+
+  <span class="comment">// Listener para código de segurança</span>
+  securityCodeElement.on(<span class="string">"input"</span>, <span class="keyword">function</span>(event) {
+    <span class="keyword">const</span> securityCodeValue = event.value || <span class="string">""</span>;
+    
+    <span class="comment">// Armazenar para uso posterior</span>
+    window.currentSecurityCode = securityCodeValue;
+    
+    <span class="comment">// Atualizar cartão visual (mascarado)</span>
+    <span class="keyword">const</span> maskedValue = <span class="string">"•"</span>.repeat(Math.min(securityCodeValue.length, 3));
+    document.querySelector(<span class="string">".card__dates--second"</span>).textContent = maskedValue || <span class="string">"•••"</span>;
+    
+    console.log(<span class="string">"🔒 CVV capturado (comprimento):"</span>, securityCodeValue.length);
+  });
+
+  <span class="comment">// Listener para número do cartão</span>
+  cardNumberElement.on(<span class="string">"input"</span>, <span class="keyword">function</span>(event) {
+    <span class="keyword">const</span> cardNumberValue = event.value || <span class="string">""</span>;
+    
+    <span class="comment">// Armazenar para uso posterior</span>
+    window.currentCardNumber = cardNumberValue;
+    
+    <span class="comment">// Atualizar cartão visual (mascarado)</span>
+    <span class="keyword">const</span> maskedNumber = cardNumberValue.replace(<span class="string">/(\d{4})(?=\d)/g</span>, <span class="string">"$1 "</span>) + <span class="string">" •••• ••••"</span>;
+    document.querySelector(<span class="string">".card__number"</span>).textContent = maskedNumber || <span class="string">"•••• •••• •••• ••••"</span>;
+    
+    console.log(<span class="string">"💳 Número do cartão capturado (comprimento):"</span>, cardNumberValue.length);
+  });
+}
+                </div>
+
+                <div class="success">
+                    <strong>✅ Vantagens desta implementação:</strong>
+                    <ul>
+                        <li>Captura valores em tempo real conforme o usuário digita</li>
+                        <li>Armazena valores em variáveis globais para uso posterior</li>
+                        <li>Atualiza a interface visual do cartão</li>
+                        <li>Mantém a segurança PCI do MercadoPago</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

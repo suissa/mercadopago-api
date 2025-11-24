@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💳 Mercado Pago - Frontend Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #000;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #000;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        .payment-section {
+            padding: 40px;
+            border-right: 1px solid #eee;
+        }
+        
+        .payment-section:last-child {
+            border-right: none;
+        }
+        
+        .payment-section h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: rgb(17 24 39 / var(1, 1));
+            border-color: rgb(55 65 81 / var(1, 1));
+            border-width: 1px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #fff;
+            box-shadow: 0 0 0 3px rgba(0, 158, 227, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        button {
+            background: #004be0e6;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border-radius: calc(var(0.5rem) - 2px);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 158, 227, 0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .result.success {
+            background: #c6f6d5;
+            border: 1px solid #9ae6b4;
+            color: #22543d;
+        }
+        
+        .result.error {
+            background: #fed7d7;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+        }
+        
+        .result.loading {
+            background: #bee3f8;
+            border: 1px solid #90cdf4;
+            color: #2c5282;
+        }
+        
+        .qr-code {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .card-logos {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            opacity: 0.7;
+        }
+        
+        .card-logo {
+            padding: 5px 10px;
+            background: #f7fafc;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #009ee3;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-section {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .payment-section:last-child {
+                border-bottom: none;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .warning {
+            background: #fef5e7;
+            border: 1px solid #f6e05e;
+            color: #744210;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .info {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+            color: #2c5282;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 Mercado Pago - Pagamentos</h1>
+            <p>Frontend integrado com SDK JavaScript oficial + API Backend</p>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Configuração Necessária:</strong> Configure sua PUBLIC_KEY do Mercado Pago no JavaScript abaixo (linha ~20) para testar cartões.
+        </div>
+        
+        <div class="payment-methods">
+            <!-- PIX SECTION -->
+            <div class="payment-section">
+                <h2>📱 PIX</h2>
+                
+                <div class="info">
+                    ✅ PIX funciona sem PUBLIC_KEY (apenas usa dados do pagador)
+                </div>
+                
+                <form id="pix-form">
+                    <div class="form-group">
+                        <label for="pix-amount">Valor (R$)</label>
+                        <input type="number" id="pix-amount" value="100.00" step="0.01" min="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pix-description">Descrição</label>
+                        <input type="text" id="pix-description" value="Pagamento PIX via frontend" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pix-email">Email</label>
+                        <input type="email" id="pix-email" value="test@test.com" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pix-firstname">Nome</label>
+                            <input type="text" id="pix-firstname" value="João">
+                        </div>
+                        <div class="form-group">
+                            <label for="pix-lastname">Sobrenome</label>
+                            <input type="text" id="pix-lastname" value="Silva">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pix-cpf">CPF</label>
+                        <input type="text" id="pix-cpf" value="19119119100">
+                    </div>
+                    
+                    <button type="submit" id="pix-button">
+                        🚀 Gerar PIX
+                    </button>
+                </form>
+                
+                <div id="pix-result"></div>
+            </div>
+            
+            <!-- CARTÃO SECTION -->
+            <div class="payment-section">
+                <h2>💳 Cartão de Crédito</h2>
+                
+                <div class="warning">
+                    🔑 Precisa da PUBLIC_KEY configurada no código JavaScript
+                </div>
+                
+                <form id="card-form">
+                    <input type="hidden" id="token" name="token">
+                    
+                    <div class="form-group">
+                        <label for="transaction-amount">Valor (R$)</label>
+                        <input type="number" id="transaction-amount" value="150.00" step="0.01" min="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="card-description">Descrição</label>
+                        <input type="text" id="card-description" value="Pagamento cartão via frontend" required>
+                    </div>
+                    
+                    <!-- Campos do Mercado Pago SDK -->
+                    <div class="form-group">
+                        <label for="form-checkout__cardNumber">Número do Cartão</label>
+                        <div id="form-checkout__cardNumber"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-checkout__expirationMonth">Mês</label>
+                            <div id="form-checkout__expirationMonth"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-checkout__expirationYear">Ano</label>
+                            <div id="form-checkout__expirationYear"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-checkout__securityCode">CVV</label>
+                        <div id="form-checkout__securityCode"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-checkout__cardholderName">Nome no Cartão</label>
+                        <input type="text" id="form-checkout__cardholderName" value="Test User" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="form-checkout__cardholderEmail">Email</label>
+                        <input type="email" id="form-checkout__cardholderEmail" value="test@test.com" required>
+                    </div>
+                    
+                    <!-- Campos ocultos preenchidos automaticamente -->
+                    <input type="hidden" id="paymentMethodId" name="paymentMethodId">
+                    <div style="display: none;">
+                        <select id="form-checkout__issuer"></select>
+                        <select id="form-checkout__installments"></select>
+                        <select id="form-checkout__identificationType">
+                            <option value="CPF">CPF</option>
+                        </select>
+                        <input type="text" id="form-checkout__identificationNumber" value="19119119100">
+                    </div>
+                    
+                    <button type="submit" id="card-button">
+                        🚀 Pagar com Cartão
+                    </button>
+                </form>
+                
+                <div class="card-logos">
+                    <div class="card-logo">VISA</div>
+                    <div class="card-logo">MASTER</div>
+                    <div class="card-logo">AMEX</div>
+                </div>
+                
+                <div id="card-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDK Oficial do Mercado Pago -->
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+    <script>
+        // 🔑 CONFIGURE SUA PUBLIC_KEY AQUI
+        const PUBLIC_KEY = "TEST-d4ebef22-4d84-416e-8a25-e389d6142c8f"; // ⚠️ SUBSTITUA pela sua chave
+        const API_BASE_URL = "http://localhost:4004";
+        
+        // Inicializar SDK do Mercado Pago
+        let mp = null;
+        let cardNumberElement, expirationMonthElement, expirationYearElement, securityCodeElement;
+        
+        try {
+            if (PUBLIC_KEY !== "TEST-your-public-key-here") {
+                mp = new MercadoPago(PUBLIC_KEY, {
+                    locale: "pt-BR"
+                });
+                initializeCardForm();
+            } else {
+                console.warn("⚠️ PUBLIC_KEY não configurada. Cartão não funcionará.");
+                document.getElementById('card-button').disabled = true;
+                document.getElementById('card-button').textContent = "⚠️ Configure PUBLIC_KEY";
+            }
+        } catch (error) {
+            console.error("Erro ao inicializar Mercado Pago:", error);
+        }
+        
+        // =========================
+        // PIX FUNCTIONALITY
+        // =========================
+        
+        document.getElementById('pix-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const button = document.getElementById('pix-button');
+            const result = document.getElementById('pix-result');
+            
+            // Loading state
+            button.disabled = true;
+            button.innerHTML = '<div class="loading-spinner"></div>Gerando PIX...';
+            result.innerHTML = '<div class="result loading">🔄 Criando pagamento PIX...</div>';
+            
+            try {
+                const payload = {
+                    transaction_amount: parseFloat(document.getElementById('pix-amount').value),
+                    description: document.getElementById('pix-description').value,
+                    payer: {
+                        email: document.getElementById('pix-email').value,
+                        first_name: document.getElementById('pix-firstname').value,
+                        last_name: document.getElementById('pix-lastname').value,
+                        identification: {
+                            type: 'CPF',
+                            number: document.getElementById('pix-cpf').value
+                        }
+                    },
+                    external_reference: `pix_frontend_${Date.now()}`
+                };
+                
+                const response = await fetch(`${API_BASE_URL}/payment/pix`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    result.innerHTML = `
+                        <div class="result success">
+                            <h3>✅ PIX criado com sucesso!</h3>
+                            <p><strong>ID:</strong> ${data.data.id}</p>
+                            <p><strong>Status:</strong> ${data.data.status}</p>
+                            <p><strong>Valor:</strong> R$ ${data.data.transaction_amount}</p>
+                            
+                            ${data.data.point_of_interaction?.transaction_data?.qr_code ? `
+                                <div class="qr-code">
+                                    <strong>📱 PIX Copia e Cola:</strong><br>
+                                    ${data.data.point_of_interaction.transaction_data.qr_code}
+                                </div>
+                            ` : ''}
+                            
+                            ${data.data.point_of_interaction?.transaction_data?.ticket_url ? `
+                                <p><strong>🔗 Comprovante:</strong> 
+                                    <a href="${data.data.point_of_interaction.transaction_data.ticket_url}" target="_blank">
+                                        Ver comprovante
+                                    </a>
+                                </p>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div class="result error">
+                            <h3>❌ Erro ao criar PIX</h3>
+                            <p><strong>Erro:</strong> ${data.error?.message || 'Erro desconhecido'}</p>
+                            ${data.error?.cause ? `
+                                <p><strong>Detalhes:</strong></p>
+                                <ul>
+                                    ${data.error.cause.map(c => `<li>${c.code}: ${c.description}</li>`).join('')}
+                                </ul>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ Erro de conexão</h3>
+                        <p>Não foi possível conectar com a API: ${error.message}</p>
+                        <p>Verifique se o servidor está rodando em ${API_BASE_URL}</p>
+                    </div>
+                `;
+            }
+            
+            // Reset button
+            button.disabled = false;
+            button.innerHTML = '🚀 Gerar PIX';
+        });
+        
+        // =========================
+        // CARD FUNCTIONALITY
+        // =========================
+        
+        function initializeCardForm() {
+            // Criar campos seguros do Mercado Pago
+            cardNumberElement = mp.fields.create('cardNumber', {
+                placeholder: "Número do cartão"
+            }).mount('form-checkout__cardNumber');
+            
+            expirationMonthElement = mp.fields.create('expirationMonth', {
+                placeholder: "MM"
+            }).mount('form-checkout__expirationMonth');
+            
+            expirationYearElement = mp.fields.create('expirationYear', {
+                placeholder: "AA"
+            }).mount('form-checkout__expirationYear');
+            
+            securityCodeElement = mp.fields.create('securityCode', {
+                placeholder: "CVV"
+            }).mount('form-checkout__securityCode');
+            
+            setupCardHandlers();
+        }
+        
+        function setupCardHandlers() {
+            const paymentMethodElement = document.getElementById("paymentMethodId");
+            const issuerElement = document.getElementById("form-checkout__issuer");
+            const installmentsElement = document.getElementById("form-checkout__installments");
+            
+            let currentBin;
+            
+            // Handler para mudança do BIN (primeiros 6 dígitos)
+            cardNumberElement.on("binChange", async (data) => {
+                const { bin } = data;
+                
+                try {
+                    if (!bin && paymentMethodElement.value) {
+                        paymentMethodElement.value = "";
+                        clearSelects();
+                    }
+                    
+                    if (bin && bin !== currentBin) {
+                        const { results } = await mp.getPaymentMethods({ bin });
+                        
+                        if (results.length > 0) {
+                            const paymentMethod = results[0];
+                            paymentMethodElement.value = paymentMethod.id;
+                            
+                            // Atualizar configurações dos campos
+                            updateFieldSettings(paymentMethod);
+                            
+                            // Atualizar emissor e parcelas
+                            await updateIssuer(paymentMethod, bin);
+                            await updateInstallments(paymentMethod, bin);
+                        }
+                    }
+                    
+                    currentBin = bin;
+                } catch (error) {
+                    console.error("Erro ao obter métodos de pagamento:", error);
+                }
+            });
+            
+            // Submit do formulário de cartão
+            document.getElementById('card-form').addEventListener('submit', createCardPayment);
+        }
+        
+        function updateFieldSettings(paymentMethod) {
+            const { settings } = paymentMethod;
+            
+            if (settings && settings[0]) {
+                if (settings[0].card_number) {
+                    cardNumberElement.update({
+                        settings: settings[0].card_number
+                    });
+                }
+                
+                if (settings[0].security_code) {
+                    securityCodeElement.update({
+                        settings: settings[0].security_code
+                    });
+                }
+            }
+        }
+        
+        async function updateIssuer(paymentMethod, bin) {
+            const issuerElement = document.getElementById("form-checkout__issuer");
+            const { additional_info_needed, issuer } = paymentMethod;
+            
+            let issuerOptions = [issuer];
+            
+            if (additional_info_needed && additional_info_needed.includes("issuer_id")) {
+                try {
+                    issuerOptions = await mp.getIssuers({ 
+                        paymentMethodId: paymentMethod.id, 
+                        bin 
+                    });
+                } catch (error) {
+                    console.error("Erro ao obter emissores:", error);
+                }
+            }
+            
+            createSelectOptions(issuerElement, issuerOptions);
+        }
+        
+        async function updateInstallments(paymentMethod, bin) {
+            const installmentsElement = document.getElementById("form-checkout__installments");
+            
+            try {
+                const installments = await mp.getInstallments({
+                    amount: document.getElementById("transaction-amount").value,
+                    bin,
+                    paymentTypeId: "credit_card"
+                });
+                
+                if (installments[0] && installments[0].payer_costs) {
+                    const installmentOptions = installments[0].payer_costs;
+                    createSelectOptions(installmentsElement, installmentOptions, {
+                        label: "recommended_message",
+                        value: "installments"
+                    });
+                }
+            } catch (error) {
+                console.error("Erro ao obter parcelas:", error);
+            }
+        }
+        
+        function createSelectOptions(element, options, labelsAndKeys = { label: "name", value: "id" }) {
+            const { label, value } = labelsAndKeys;
+            
+            element.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('option');
+                optionElement.value = option[value];
+                optionElement.textContent = option[label];
+                element.appendChild(optionElement);
+            });
+        }
+        
+        function clearSelects() {
+            document.getElementById("form-checkout__issuer").innerHTML = '';
+            document.getElementById("form-checkout__installments").innerHTML = '';
+        }
+        
+        async function createCardPayment(event) {
+            event.preventDefault();
+            
+            const button = document.getElementById('card-button');
+            const result = document.getElementById('card-result');
+            const tokenElement = document.getElementById("token");
+            
+            // Loading state
+            button.disabled = true;
+            button.innerHTML = '<div class="loading-spinner"></div>Processando...';
+            result.innerHTML = '<div class="result loading">🔄 Criando token do cartão...</div>';
+            
+            try {
+                // Criar token do cartão
+                if (!tokenElement.value) {
+                    const token = await mp.fields.createCardToken({
+                        cardholderName: document.getElementById("form-checkout__cardholderName").value,
+                        identificationType: document.getElementById("form-checkout__identificationType").value,
+                        identificationNumber: document.getElementById("form-checkout__identificationNumber").value,
+                    });
+                    
+                    tokenElement.value = token.id;
+                }
+                
+                result.innerHTML = '<div class="result loading">🔄 Enviando pagamento para API...</div>';
+                
+                // Criar pagamento na nossa API
+                const payload = {
+                    transaction_amount: parseFloat(document.getElementById("transaction-amount").value),
+                    token: tokenElement.value,
+                    description: document.getElementById("card-description").value,
+                    installments: parseInt(document.getElementById("form-checkout__installments").value) || 1,
+                    payment_method_id: document.getElementById("paymentMethodId").value,
+                    issuer_id: document.getElementById("form-checkout__issuer").value,
+                    payer: {
+                        email: document.getElementById("form-checkout__cardholderEmail").value,
+                        identification: {
+                            type: 'CPF',
+                            number: document.getElementById("form-checkout__identificationNumber").value
+                        }
+                    },
+                    external_reference: `card_frontend_${Date.now()}`
+                };
+                
+                const response = await fetch(`${API_BASE_URL}/payment/creditcard`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    result.innerHTML = `
+                        <div class="result success">
+                            <h3>✅ Pagamento aprovado!</h3>
+                            <p><strong>ID:</strong> ${data.data.id}</p>
+                            <p><strong>Status:</strong> ${data.data.status}</p>
+                            <p><strong>Valor:</strong> R$ ${data.data.transaction_amount}</p>
+                            <p><strong>Parcelas:</strong> ${data.data.installments || 1}x</p>
+                            <p><strong>Método:</strong> ${data.data.payment_method_id}</p>
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div class="result error">
+                            <h3>❌ Erro no pagamento</h3>
+                            <p><strong>Erro:</strong> ${data.error?.message || 'Erro desconhecido'}</p>
+                            ${data.error?.cause ? `
+                                <p><strong>Detalhes:</strong></p>
+                                <ul>
+                                    ${data.error.cause.map(c => `<li>${c.code}: ${c.description}</li>`).join('')}
+                                </ul>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+                
+                // Limpar token para próxima tentativa
+                tokenElement.value = '';
+                
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ Erro ao processar</h3>
+                        <p><strong>Erro:</strong> ${error.message}</p>
+                        <p>Verifique se todos os campos estão preenchidos corretamente.</p>
+                    </div>
+                `;
+                console.error("Erro no pagamento:", error);
+            }
+            
+            // Reset button
+            button.disabled = false;
+            button.innerHTML = '🚀 Pagar com Cartão';
+        }
+        
+        // =========================
+        // HELPERS
+        // =========================
+        
+        // Verificar se API está rodando
+        async function checkApiStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    console.log('✅ API conectada com sucesso!');
+                } else {
+                    console.warn('⚠️ API respondeu mas com status diferente:', data);
+                }
+            } catch (error) {
+                console.error('❌ Erro ao conectar com a API:', error);
+                console.log('💡 Certifique-se que a API está rodando em:', API_BASE_URL);
+            }
+        }
+        
+        // Verificar status da API ao carregar
+        checkApiStatus();
+        
+        // Log de instruções
+        console.log('🚀 Frontend Mercado Pago carregado!');
+        console.log('📋 Para funcionar completamente:');
+        console.log('   1. Configure PUBLIC_KEY na linha ~20 do JavaScript');
+        console.log('   2. Certifique-se que a API está rodando em:', API_BASE_URL);
+        console.log('   3. PIX funciona sem PUBLIC_KEY');
+        console.log('   4. Cartão precisa da PUBLIC_KEY configurada');
+    </script>
+</body>
+</html>

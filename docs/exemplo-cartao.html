@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo - Pagamento com Cartão de Crédito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .card-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        button {
+            background: #0069d9;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+        
+        .steps {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: #4299e1;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .warning {
+            background: #fed7d7;
+            border: 1px solid #feb2b2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #c53030;
+        }
+        
+        .success {
+            background: #c6f6d5;
+            border: 1px solid #9ae6b4;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #22543d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💳 Exemplo - Pagamento com Cartão de Crédito</h1>
+        
+        <div class="warning">
+            <strong>⚠️ Importante:</strong> Este é apenas um exemplo educativo. Em produção, nunca envie dados de cartão diretamente para seu backend!
+        </div>
+        
+        <div class="steps">
+            <h3>🔄 Fluxo Correto para Cartão de Crédito:</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>Frontend:</strong> Usuário preenche dados do cartão
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>Frontend:</strong> SDK Mercado Pago gera token seguro
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>Frontend:</strong> Envia apenas o token para seu backend
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>
+                    <strong>Backend:</strong> Usa o token para criar o pagamento
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-form">
+            <h3>📝 Exemplo de Formulário (Frontend):</h3>
+            
+            <form id="card-form">
+                <div class="form-group">
+                    <label for="cardNumber">Número do Cartão</label>
+                    <input type="text" id="cardNumber" placeholder="5031 4332 1540 6351" maxlength="19">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expirationMonth">Mês</label>
+                        <select id="expirationMonth">
+                            <option value="11">11</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expirationYear">Ano</label>
+                        <select id="expirationYear">
+                            <option value="30">30</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="securityCode">Código de Segurança</label>
+                    <input type="text" id="securityCode" placeholder="123" maxlength="4">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardholderName">Nome no Cartão</label>
+                    <input type="text" id="cardholderName" placeholder="Test User">
+                </div>
+                
+                <button type="button" onclick="gerarToken()">
+                    🔐 Gerar Token (Simulação)
+                </button>
+            </form>
+        </div>
+        
+        <h3>📋 Código JavaScript (Frontend):</h3>
+        
+        <div class="code-block">
+&lt;script src="https://secure.mlstatic.com/sdk/javascript/v1/mercadopago.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+// Configurar Mercado Pago com sua PUBLIC_KEY
+window.Mercadopago.setPublishableKey("TEST-your-public-key");
+
+async function gerarToken() {
+    try {
+        // Obter dados do formulário
+        const cardData = {
+            cardNumber: document.getElementById('cardNumber').value.replace(/\s/g, ''),
+            securityCode: document.getElementById('securityCode').value,
+            expirationMonth: document.getElementById('expirationMonth').value,
+            expirationYear: document.getElementById('expirationYear').value,
+            cardholderName: document.getElementById('cardholderName').value
+        };
+        
+        // Gerar token seguro
+        const token = await new Promise((resolve, reject) => {
+            window.Mercadopago.createToken(cardData, (status, response) => {
+                if (status === 200) {
+                    resolve(response.id);
+                } else {
+                    reject(new Error(response.error || 'Erro ao gerar token'));
+                }
+            });
+        });
+        
+        // Enviar token para seu backend
+        const pagamento = await fetch('/payment/creditcard', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                transaction_amount: 100.00,
+                token: token,  // &lt;-- Token seguro gerado
+                description: 'Compra teste',
+                installments: 1,
+                payment_method_id: 'master',
+                issuer_id: 25,
+                payer: {
+                    email: 'user@example.com'
+                }
+            })
+        });
+        
+        const resultado = await pagamento.json();
+        console.log('Pagamento criado:', resultado);
+        
+    } catch (error) {
+        console.error('Erro:', error);
+    }
+}
+&lt;/script&gt;
+        </div>
+        
+        <h3>🛠️ Código Backend (sua API atual):</h3>
+        
+        <div class="code-block">
+// POST /payment/creditcard
+{
+  "transaction_amount": 100.00,
+  "token": "card_token_generated_by_frontend",
+  "description": "Compra teste",
+  "installments": 1,
+  "payment_method_id": "master",
+  "issuer_id": 25,
+  "payer": {
+    "email": "user@example.com"
+  }
+}
+        </div>
+        
+        <div class="success">
+            <strong>✅ Sua API já está pronta!</strong> Ela só precisa receber o token gerado no frontend.
+        </div>
+        
+        <h3>🧪 Cartões de Teste:</h3>
+        
+        <div class="code-block">
+<strong>Mastercard:</strong>
+Número: 5031 4332 1540 6351
+CVV: 123
+Vencimento: 11/30
+
+<strong>Visa:</strong>
+Número: 4235 6477 2802 5682  
+CVV: 123
+Vencimento: 11/30
+
+<strong>American Express:</strong>
+Número: 3753 651535 56885
+CVV: 1234
+Vencimento: 11/30
+        </div>
+        
+        <div class="warning">
+            <strong>🔒 Segurança PCI:</strong><br>
+            • Nunca armazene dados de cartão<br>
+            • Sempre use tokens do Mercado Pago<br>
+            • Tokens são válidos por poucos minutos<br>
+            • Use HTTPS em produção
+        </div>
+    </div>
+    
+    <script>
+        function gerarToken() {
+            alert('🚨 Este é apenas um exemplo!\n\nEm produção:\n1. Configure sua PUBLIC_KEY\n2. Use o SDK real do Mercado Pago\n3. Implemente tratamento de erros');
+        }
+        
+        // Formatação do número do cartão
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.replace(/(.{4})/g, '$1 ');
+            e.target.value = formattedValue.trim();
+        });
+    </script>
+</body>
+</html>

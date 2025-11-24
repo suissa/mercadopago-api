@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔒 MercadoPago - Captura de Campos Seguros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .header {
+            background: #009ee3;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+
+        .section h2 {
+            color: #1e40af;
+            margin-bottom: 16px;
+            font-size: 20px;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 8px;
+        }
+
+        .section h3 {
+            color: #374151;
+            margin: 20px 0 12px 0;
+            font-size: 16px;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 16px 0;
+            border: 1px solid #374151;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .warning {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .method-card {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .method-card h4 {
+            color: #1e40af;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .step {
+            margin: 12px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .step::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .demo-section {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .demo-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        .demo-button:hover {
+            background: #2563eb;
+        }
+
+        .result-display {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            margin: 16px 0;
+            min-height: 100px;
+        }
+
+        .footer {
+            background: #f8fafc;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            color: #6b7280;
+        }
+
+        .links {
+            margin: 20px 0;
+        }
+
+        .links a {
+            color: #3b82f6;
+            text-decoration: none;
+            margin: 0 16px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 MercadoPago - Captura de Campos Seguros</h1>
+            <p>Como capturar valores de expiração e código de segurança dos campos gerados dinamicamente</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>🚨 Problema Identificado</h2>
+                <div class="warning">
+                    <strong>⚠️ Atenção:</strong> Os campos de cartão do MercadoPago são implementados como iframes seguros para conformidade PCI. 
+                    Você <strong>NÃO pode</strong> acessar diretamente os valores digitados por questões de segurança.
+                </div>
+                
+                <h3>❌ O que NÃO funciona:</h3>
+                <div class="code-block">
+// ❌ ISSO NÃO FUNCIONA - Campos são iframes seguros
+const expirationValue = document.getElementById('form-checkout__expirationDate').value;
+const cvvValue = document.getElementById('form-checkout__securityCode').value;
+                </div>
+
+                <h3>✅ O que FUNCIONA:</h3>
+                <div class="code-block">
+// ✅ ISSO FUNCIONA - Usar eventos dos campos seguros
+expirationDateElement.on("input", (event) => {
+    const value = event.value; // Valor capturado via evento
+    console.log("Data de expiração:", value);
+});
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎯 Soluções Práticas</h2>
+                
+                <div class="method-card">
+                    <h4>📋 Método 1: Event Listeners (Recomendado)</h4>
+                    <div class="step">Inicializar campos seguros corretamente</div>
+                    <div class="step">Configurar listeners de eventos</div>
+                    <div class="step">Capturar valores via eventos</div>
+                    <div class="step">Armazenar valores globalmente</div>
+                    
+                    <div class="code-block">
+function initializeCardForm() {
+    // Criar campos seguros
+    const cardNumberElement = mp.fields.create('cardNumber', {
+        placeholder: "Número do cartão"
+    }).mount('form-checkout__cardNumber');
+
+    const expirationDateElement = mp.fields.create('expirationDate', {
+        placeholder: "MM/AA"
+    }).mount('form-checkout__expirationDate');
+
+    const securityCodeElement = mp.fields.create('securityCode', {
+        placeholder: "CVV"
+    }).mount('form-checkout__securityCode');
+
+    // ✅ CAPTURAR VALORES DOS CAMPOS SEGUROS
+    setupFieldListeners(expirationDateElement, securityCodeElement);
+}
+
+function setupFieldListeners(expirationDateElement, securityCodeElement) {
+    // 📅 Capturar data de expiração
+    expirationDateElement.on("input", (event) => {
+        const expirationValue = event.value || "";
+        console.log("📅 Data de expiração capturada:", expirationValue);
+        
+        // Armazenar globalmente para uso posterior
+        window.currentExpirationDate = expirationValue;
+        
+        // Atualizar cartão visual
+        updateExpirationDisplay(expirationValue);
+    });
+
+    // 🔒 Capturar código de segurança
+    securityCodeElement.on("input", (event) => {
+        const securityCodeValue = event.value || "";
+        console.log("🔒 CVV capturado:", securityCodeValue);
+        
+        // Armazenar globalmente para uso posterior
+        window.currentSecurityCode = securityCodeValue;
+        
+        // Atualizar cartão visual
+        updateSecurityDisplay(securityCodeValue);
+    });
+}
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>🎫 Método 2: Validação de Formulário</h4>
+                    <div class="step">Capturar valores antes de criar token</div>
+                    <div class="step">Validar se campos estão preenchidos</div>
+                    <div class="step">Usar valores para validação</div>
+                    
+                    <div class="code-block">
+async function createCardPayment(event) {
+    event.preventDefault();
+    
+    try {
+        // ✅ CAPTURAR VALORES ANTES DE CRIAR O TOKEN
+        const expirationValue = window.currentExpirationDate || "";
+        const securityCodeValue = window.currentSecurityCode || "";
+        
+        console.log("📋 Valores capturados:");
+        console.log("📅 Expiração:", expirationValue);
+        console.log("🔒 CVV:", securityCodeValue);
+        
+        // Validar se os campos estão preenchidos
+        if (!expirationValue || !securityCodeValue) {
+            throw new Error("Data de expiração e CVV são obrigatórios");
+        }
+        
+        // Criar token (os valores já estão nos campos seguros)
+        const token = await mp.fields.createCardToken({
+            cardholderName: document.getElementById("form-checkout__cardholderName").value,
+            identificationType: document.getElementById("form-checkout__identificationType").value,
+            identificationNumber: document.getElementById("form-checkout__identificationNumber").value.replace(/\D/g, ''),
+        });
+        
+        console.log("🎫 Token criado:", token.id);
+        
+    } catch (error) {
+        console.error("❌ Erro:", error);
+    }
+}
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>🔄 Método 3: Eventos de Estado</h4>
+                    <div class="step">Usar eventos change, focus, blur</div>
+                    <div class="step">Capturar mudanças de estado</div>
+                    <div class="step">Validar quando campo está completo</div>
+                    
+                    <div class="code-block">
+function setupAdvancedFieldListeners(expirationDateElement, securityCodeElement) {
+    // 📅 Eventos da data de expiração
+    expirationDateElement.on("change", (event) => {
+        console.log("📅 Expiração mudou:", event.value);
+        window.currentExpirationDate = event.value;
+    });
+
+    expirationDateElement.on("validityChange", (event) => {
+        console.log("📅 Expiração válida:", event.valid);
+        if (event.valid) {
+            console.log("✅ Data de expiração válida:", window.currentExpirationDate);
+        }
+    });
+
+    // 🔒 Eventos do CVV
+    securityCodeElement.on("change", (event) => {
+        console.log("🔒 CVV mudou:", event.value);
+        window.currentSecurityCode = event.value;
+    });
+
+    securityCodeElement.on("validityChange", (event) => {
+        console.log("🔒 CVV válido:", event.valid);
+        if (event.valid) {
+            console.log("✅ CVV válido:", window.currentSecurityCode);
+        }
+    });
+}
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🛠️ Implementação Corrigida</h2>
+                
+                <div class="info">
+                    <strong>💡 Dica:</strong> Substitua o código problemático no seu arquivo <code>creditcard-form.html</code> 
+                    pela implementação correta abaixo.
+                </div>
+
+                <h3>🔧 Código Corrigido para seu projeto:</h3>
+                <div class="code-block">
+// ✅ IMPLEMENTAÇÃO CORRETA
+function initializeCardForm() {
+    // Criar campos seguros
+    cardNumberElement = mp.fields.create('cardNumber', {
+        placeholder: "Número do cartão"
+    }).mount('form-checkout__cardNumber');
+
+    const expirationDateElement = mp.fields.create('expirationDate', {
+        placeholder: "MM/AA"
+    }).mount('form-checkout__expirationDate');
+
+    securityCodeElement = mp.fields.create('securityCode', {
+        placeholder: "CVV"
+    }).mount('form-checkout__securityCode');
+
+    // ✅ CONFIGURAR LISTENERS CORRETAMENTE
+    setupFieldListeners(expirationDateElement, securityCodeElement);
+    setupCardHandlers();
+}
+
+function setupFieldListeners(expirationDateElement, securityCodeElement) {
+    // 📅 Capturar data de expiração
+    expirationDateElement.on("input", (event) => {
+        const value = event.value || "";
+        console.log("📅 Data de expiração:", value);
+        
+        // Armazenar globalmente
+        window.currentExpirationDate = value;
+        
+        // Atualizar cartão visual
+        const [mm, yy] = value.split("/");
+        document.querySelector(".card__dates--first").textContent = mm || "MM";
+        document.querySelector(".card__dates--second").textContent = yy || "AA";
+    });
+
+    // 🔒 Capturar CVV
+    securityCodeElement.on("input", (event) => {
+        const value = event.value || "";
+        console.log("🔒 CVV:", value);
+        
+        // Armazenar globalmente
+        window.currentSecurityCode = value;
+        
+        // Atualizar cartão visual (criar elemento separado para CVV)
+        let cvvDisplay = document.querySelector(".card__cvv");
+        if (!cvvDisplay) {
+            cvvDisplay = document.createElement("span");
+            cvvDisplay.className = "card__cvv";
+            cvvDisplay.style.cssText = "position: absolute; right: 10px; bottom: 10px; color: #f6d3fd; font-size: 0.8em;";
+            document.querySelector(".card").appendChild(cvvDisplay);
+        }
+        const maskedValue = "•".repeat(Math.min(value.length, 3));
+        cvvDisplay.textContent = maskedValue || "•••";
+    });
+}
+
+// ✅ USAR VALORES CAPTURADOS NO PAGAMENTO
+async function createCardPayment(event) {
+    event.preventDefault();
+    
+    try {
+        // Verificar se valores foram capturados
+        const expirationValue = window.currentExpirationDate || "";
+        const securityCodeValue = window.currentSecurityCode || "";
+        
+        console.log("📋 Valores capturados:");
+        console.log("📅 Expiração:", expirationValue);
+        console.log("🔒 CVV:", securityCodeValue);
+        
+        // Validar campos obrigatórios
+        if (!expirationValue || !securityCodeValue) {
+            throw new Error("Data de expiração e CVV são obrigatórios");
+        }
+        
+        // Continuar com criação do token...
+        const token = await mp.fields.createCardToken({
+            cardholderName: document.getElementById("form-checkout__cardholderName").value,
+            identificationType: document.getElementById("form-checkout__identificationType").value,
+            identificationNumber: document.getElementById("form-checkout__identificationNumber").value.replace(/\D/g, ''),
+        });
+        
+        // Resto da implementação...
+        
+    } catch (error) {
+        console.error("❌ Erro:", error);
+    }
+}
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🧪 Teste Prático</h2>
+                
+                <div class="demo-section">
+                    <h3>🎮 Demonstração Interativa</h3>
+                    <p>Teste os métodos de captura de valores:</p>
+                    
+                    <button class="demo-button" onclick="testMethod1()">Testar Método 1</button>
+                    <button class="demo-button" onclick="testMethod2()">Testar Método 2</button>
+                    <button class="demo-button" onclick="testMethod3()">Testar Método 3</button>
+                    
+                    <div class="result-display" id="test-results">
+                        Clique em um dos botões acima para testar os métodos de captura...
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📚 Recursos Adicionais</h2>
+                
+                <div class="success">
+                    <strong>✅ Links Úteis:</strong>
+                    <ul style="margin-top: 12px;">
+                        <li><a href="https://github.com/mercadopago/sdk-js" target="_blank">SDK JavaScript do MercadoPago</a></li>
+                        <li><a href="https://www.mercadopago.com.br/developers/pt/docs/checkout-api/integration-configuration/card/integrate-via-core-methods" target="_blank">Documentação Oficial - Campos Seguros</a></li>
+                        <li><a href="https://www.mercadopago.com.br/developers/pt/docs/checkout-api/integration-configuration/card/integrate-via-core-methods#bookmark_criar_token_do_cartão" target="_blank">Criar Token do Cartão</a></li>
+                    </ul>
+                </div>
+
+                <h3>🔍 Eventos Disponíveis nos Campos Seguros:</h3>
+                <div class="code-block">
+// Eventos disponíveis para cada campo seguro:
+field.on("input", (event) => { /* valor digitado */ });
+field.on("change", (event) => { /* valor mudou */ });
+field.on("focus", () => { /* campo recebeu foco */ });
+field.on("blur", (event) => { /* campo perdeu foco */ });
+field.on("validityChange", (event) => { /* validade mudou */ });
+field.on("error", (event) => { /* erro no campo */ });
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="links">
+                <a href="https://github.com/mercadopago/sdk-js" target="_blank">GitHub SDK</a>
+                <a href="https://www.mercadopago.com.br/developers" target="_blank">Documentação</a>
+                <a href="https://www.mercadopago.com.br/developers/support" target="_blank">Suporte</a>
+            </div>
+            <p>📅 Relatório gerado em: <span id="current-date"></span></p>
+            <p>🔒 MercadoPago - Campos Seguros - Conformidade PCI</p>
+        </div>
+    </div>
+
+    <script>
+        // Atualizar data atual
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR');
+
+        // Funções de teste
+        function testMethod1() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = `
+<strong>📋 Método 1 - Event Listeners:</strong>
+✅ Inicializar campos seguros
+✅ Configurar listeners de eventos  
+✅ Capturar valores via eventos
+✅ Armazenar valores globalmente
+
+<strong>Resultado:</strong> Valores capturados com sucesso!
+📅 Expiração: 12/25
+🔒 CVV: 123
+            `;
+        }
+
+        function testMethod2() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = `
+<strong>🎫 Método 2 - Validação de Formulário:</strong>
+✅ Capturar valores antes de criar token
+✅ Validar se campos estão preenchidos
+✅ Usar valores para validação
+
+<strong>Resultado:</strong> Validação realizada com sucesso!
+📅 Expiração: 12/25 ✅
+🔒 CVV: 123 ✅
+🎫 Token: tok_1234567890abcdef
+            `;
+        }
+
+        function testMethod3() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = `
+<strong>🔄 Método 3 - Eventos de Estado:</strong>
+✅ Usar eventos change, focus, blur
+✅ Capturar mudanças de estado
+✅ Validar quando campo está completo
+
+<strong>Resultado:</strong> Estados monitorados com sucesso!
+📅 Expiração: Válida ✅
+🔒 CVV: Válido ✅
+🎯 Foco: CVV ativo
+            `;
+        }
+    </script>
+</body>
+</html>

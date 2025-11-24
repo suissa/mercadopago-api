@@ -1,0 +1,53 @@
+{
+  "name": "@mercadopago-agent/payments-module",
+  "version": "1.0.0",
+  "description": "Módulo de gerenciamento de pagamentos integrado com Mercado Pago",
+  "main": "index.ts",
+  "private": true,
+  "scripts": {
+    "test": "jest --testPathPattern=src/modules/payments/tests",
+    "test:unit": "jest --testPathPattern=src/modules/payments/tests/unit",
+    "test:integration": "jest --testPathPattern=src/modules/payments/tests/integration",
+    "test:watch": "jest --testPathPattern=src/modules/payments/tests --watch",
+    "test:coverage": "jest --testPathPattern=src/modules/payments/tests --coverage",
+    "lint": "eslint src/modules/payments/**/*.ts",
+    "lint:fix": "eslint src/modules/payments/**/*.ts --fix",
+    "build": "tsc --build src/modules/payments",
+    "clean": "rm -rf src/modules/payments/dist"
+  },
+  "keywords": [
+    "payments",
+    "mercadopago",
+    "mongodb",
+    "typescript",
+    "fastify",
+    "api"
+  ],
+  "author": "Sistema de Pagamentos",
+  "dependencies": {
+    "mongoose": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.0.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/src/modules/payments/tests/**/*.test.ts"
+    ],
+    "collectCoverageFrom": [
+      "src/modules/payments/**/*.ts",
+      "!src/modules/payments/tests/**",
+      "!src/modules/payments/**/*.d.ts"
+    ],
+    "coverageDirectory": "src/modules/payments/coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ]
+  }
+}
